@@ -1,0 +1,103 @@
+[
+    {
+        "name": "TC1 Basic",
+        "description": "This test case uses example input files to verify the username generation and output formatting.",
+        "input_files": [
+            {
+                "file_name": "test_file1.txt",
+                "data": [
+                    "1234:Jozef:Miloslav:Hurban:Legal",
+                    "4567:Milan:Rastislav:Stefanik:Defence",
+                    "4563:Jozef::Murgas:Development"
+                ]
+            },
+            {
+                "file_name": "test_file2.txt",
+                "data": [
+                    "1111:Pista::Hufnagel:Sales",
+                    "4563:Pista::Hufnagel:Sales"
+                ]
+            },
+            {
+                "file_name": "test_file3.txt",
+                "data": []
+            }
+        ],
+        "expected_output": {
+            "file_name": "output_file.txt",
+            "data": [
+                "1234:jmhurban:Jozef:Miloslav:Hurban:Legal",
+                "4567:mrstefan:Milan:Rastislav:Stefanik:Defence",
+                "4563:jmurgas:Jozef::Murgas:Development",
+                "1111:phufnage:Pista::Hufnagel:Sales",
+                "4563:phufnage1:Pista::Hufnagel:Sales"
+            ]
+        }
+    },
+    {
+        "name": "TC2 Extended",
+        "description": "This test case uses more input files to cover various scenarios.",
+        "input_files": [
+            {
+                "file_name": "devs.txt",
+                "data": [
+                    "0902:Anna:Maria:Ceresnakova:Development",
+                    "0903:Anna:Maria:Ceresnakova:Development",
+                    "corrupted_record",
+                    "0904:Jozefina::Magalova:Development",
+                    "0910:Karolina::Hlinska:Development",
+                    "",
+                    "0915:Zuzana::Novakova:Development",
+                    "Andrea:Hana:Kovacova:Development",
+                    "0944:"
+                ]
+            },
+            {
+                "file_name": "sales.txt",
+                "data": [
+                    "0422:Andrej::Andrejovic:Sales",
+                    "0425:Arnold::Jelen:Sales",
+                    "0430:Peter:Roman:Ocko:Sales",
+                    "0431:Peter:Roman:Ocko:Sales",
+                    "0432:Peter:Roman:Ocko",
+                    "0433:Peter::Ocko:Sales",
+                    "::::",
+                    "0455:Pe7er:Anton:Valach:Sales",
+                    "0456:Peter:Anton:Val4ch:Sales",
+                    "9999:Peter::Antheon:Tech"
+                ]
+            },
+            {
+                "file_name": "directors.txt",
+                "data": [
+                    "2001:Jan::Kovac:Director",
+                    "2002:Jan:Top1:Kovac:Director",
+                    "2003:Honzo::Smith:Director",
+                    "2004:Jan:Kovac:Director",
+                    "2005:Jan::Kovac:Director",
+                    "1111:Jozefina::Magalova:Director"
+                ]
+            }
+        ],
+        "expected_output": {
+            "file_name": "output_file.txt",
+            "data": [
+                "0902:amceresn:Anna:Maria:Ceresnakova:Development",
+                "0903:amceresn1:Anna:Maria:Ceresnakova:Development",
+                "0904:jmagalov:Jozefina::Magalova:Development",
+                "0910:khlinska:Karolina::Hlinska:Development",
+                "0915:znovakov:Zuzana::Novakova:Development",
+                "0422:aandrejo:Andrej::Andrejovic:Sales",
+                "0425:ajelen:Arnold::Jelen:Sales",
+                "0430:procko:Peter:Roman:Ocko:Sales",
+                "0431:procko1:Peter:Roman:Ocko:Sales",
+                "0433:pocko:Peter::Ocko:Sales",
+                "9999:pantheon:Peter::Antheon:Tech",
+                "2001:jkovac:Jan::Kovac:Director",
+                "2003:hsmith:Honzo::Smith:Director",
+                "2005:jkovac1:Jan::Kovac:Director",
+                "1111:jmagalov1:Jozefina::Magalova:Director"
+            ]
+        }
+    }
+]
